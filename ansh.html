@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashaank Shrivastav | Personal Site</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; margin: 0; text-align: center; }
+        nav { background: #1e3c72; padding: 10px; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: center; flex-wrap: wrap; }
+        nav button { padding: 10px 15px; margin: 5px; cursor: pointer; font-weight: bold; border-radius: 8px; border: none; background: white; color: #1e3c72; }
+        .container { max-width: 500px; width: 90%; background: white; margin: 30px auto; padding: 25px; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        #about { background: linear-gradient(135deg, #1e3c72, #9b59b6); color: white; }
+        .page { display: none; }
+        .active { display: block; }
+        #profile-pic { width: 140px; height: 140px; border-radius: 50%; border: 4px solid white; margin-bottom: 10px; object-fit: cover; background: #fff; }
+        .item-box { background: #e7eff9; padding: 15px; margin: 10px 0; border-radius: 10px; color: #1e3c72; font-weight: bold; cursor: pointer; }
+        .detail-view { display: none; text-align: left; }
+        .back-btn { background: #1e3c72; color: white; padding: 8px 15px; border-radius: 5px; border: none; cursor: pointer; margin-bottom: 15px; }
+        .quiz-option { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #f8f9fa; border: 1px solid #ccc; border-radius: 8px; cursor: pointer; text-align: left; }
+        .submit-btn { background: #2ecc71; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; }
+        .btn-link { text-decoration: none; display: block; padding: 14px; margin-top: 12px; border-radius: 10px; font-weight: bold; color: white; }
+        
+        /* ADS PAGE STYLING */
+        .ad-card { border-radius: 15px; padding: 20px; margin-bottom: 20px; text-align: left; color: white; position: relative; overflow: hidden; }
+        .apple-ad { background: #1a1a1a; border: 1px solid #333; }
+        .samsung-ad { background: #034ea2; border: 1px solid #003a80; }
+        .ad-tag { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 5px; font-size: 0.7rem; }
+        .buy-now { background: white; color: black; padding: 8px 15px; border-radius: 20px; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 10px; }
+
+        /* TIC TAC TOE */
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 240px; margin: 20px auto; }
+        .cell { width: 75px; height: 75px; background: #f1f1f1; border: 2px solid #1e3c72; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; cursor: pointer; border-radius: 10px; }
+        .game-btn { margin-top: 10px; padding: 15px; color: white; text-decoration: none; display: block; border-radius: 10px; font-weight: bold; }
+        .chess-btn { background: #312e2b; } .ludo-btn { background: #ffce00; color: #d32f2f; }
+
+        footer { margin: 20px 0; color: #7f8c8d; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <button onclick="showPage('about')">About</button>
+        <button onclick="showPage('hobbies')">Hobbies</button>
+        <button onclick="showPage('education')">Education</button>
+        <button onclick="showPage('entertainment')">Games</button>
+        <button onclick="showPage('ads')">Ads</button>
+        <button onclick="showPage('contact')">Contact</button>
+        <button onclick="showPage('feedback')">Feedback</button>
+    </nav>
+
+    <div id="about" class="container page active">
+        <img id="profile-pic" src="https://via.placeholder.com/140?text=Ashaank" alt="Pic">
+        <br>
+        <label style="background: white; color: #1e3c72; padding: 5px 12px; border-radius: 15px; font-size: 0.8rem; cursor: pointer; font-weight: bold;">
+            Change Photo <input type="file" id="image_input" accept="image/*" style="display:none;">
+        </label>
+        <h1>About Me</h1>
+        <p>My name is <b>Ashaank Shrivastav</b>.</p>
+        <p>I study in <b>class 7</b>.</p>
+        <p>I live in <b>Jamshedpur</b>.</p>
+        <p>I am <b>12 years old</b>.</p>
+    </div>
+
+    <div id="hobbies" class="container page">
+        <h1 style="color:#1e3c72">My Hobbies</h1>
+        <div id="hobby-list">
+            <div class="item-box" onclick="showSubPage('cricket-info', 'hobby-list')">🏏 Cricket</div>
+            <div class="item-box" onclick="showSubPage('coding-info', 'hobby-list')">💻 Coding</div>
+        </div>
+        <div id="cricket-info" class="detail-view">
+            <button class="back-btn" onclick="hideSubPage('cricket-info', 'hobby-list')">← Back</button>
+            <h2>Cricket</h2>
+            <p>I love cricket because of the thrill of the game and the team spirit!</p>
+        </div>
+        <div id="coding-info" class="detail-view">
+            <button class="back-btn" onclick="hideSubPage('coding-info', 'hobby-list')">← Back</button>
+            <h2>Coding</h2>
+            <p>Coding allows me to turn my ideas into reality.</p>
+        </div>
+    </div>
+
+    <div id="education" class="container page">
+        <h1 style="color:#1e3c72">Quizzes</h1>
+        <div id="edu-list">
+            <div class="item-box" onclick="startQuiz('maths')">🧮 Random Maths Quiz</div>
+            <div class="item-box" onclick="startQuiz('current')">🌍 Random Current Affairs</div>
+        </div>
+        <div id="quiz-area" class="detail-view">
+            <button class="back-btn" onclick="hideSubPage('quiz-area', 'edu-list')">← Exit</button>
+            <h2 id="quiz-title">Quiz</h2>
+            <p id="q-progress" style="color:#777;"></p>
+            <div id="question-container">
+                <p id="question-text" style="font-weight:bold; font-size:1.1rem;"></p>
+                <div id="options-container"></div>
+            </div>
+            <div id="quiz-result" style="display:none; text-align:center;">
+                <h3>Well Done!</h3>
+                <p id="score-text" style="font-size:1.5rem; color:#2ecc71; font-weight:bold;"></p>
+                <button class="submit-btn" onclick="startQuiz(lastQuizType)">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ads" class="container page">
+        <h1 style="color:#1e3c72">Featured Products</h1>
+        
+        <div class="ad-card apple-ad">
+            <span class="ad-tag">Sponsored</span>
+            <h2 style="margin-top:0;">iPhone 15 Pro</h2>
+            <p>Titanium design. A17 Pro chip. A game-changing camera. The future is here.</p>
+            <a href="https://www.apple.com" target="_blank" class="buy-now">Learn More</a>
+        </div>
+
+        <div class="ad-card samsung-ad">
+            <span class="ad-tag">Sponsored</span>
+            <h2 style="margin-top:0;">Galaxy S24 Ultra</h2>
+            <p>Galaxy AI is here. Epic zoom, crystal clear night photos, and the built-in S Pen.</p>
+            <a href="https://www.samsung.com" target="_blank" class="buy-now">Discover More</a>
+        </div>
+        
+        <p style="font-size: 0.8rem; color: #777;">Interested in advertising here? Contact Ashaank!</p>
+    </div>
+
+    <div id="contact" class="container page">
+        <h1 style="color:#1e3c72">Contact Me</h1>
+        <div class="box">📞 9204552195</div>
+        <div class="box">📱 7004750018</div>
+        <a href="https://www.youtube.com" target="_blank" class="btn-link" style="background:#ff0000">▶ YouTube</a>
+    </div>
+
+    <div id="entertainment" class="container page">
+        <h1 style="color:#1e3c72">Game Zone</h1>
+        <div class="grid">
+            <div class="cell" onclick="makeMove(this, 0)"></div>
+            <div class="cell" onclick="makeMove(this, 1)"></div>
+            <div class="cell" onclick="makeMove(this, 2)"></div>
+            <div class="cell" onclick="makeMove(this, 3)"></div>
+            <div class="cell" onclick="makeMove(this, 4)"></div>
+            <div class="cell" onclick="makeMove(this, 5)"></div>
+            <div class="cell" onclick="makeMove(this, 6)"></div>
+            <div class="cell" onclick="makeMove(this, 7)"></div>
+            <div class="cell" onclick="makeMove(this, 8)"></div>
+        </div>
+        <button onclick="resetGame()" style="padding:10px; cursor:pointer;">Reset</button>
+        <hr style="margin:20px 0;">
+        <a href="https://www.chess.com/play/online" target="_blank" class="game-btn chess-btn">♟️ Chess</a>
+        <a href="https://www.google.com/search?q=play+ludo+online" target="_blank" class="game-btn ludo-btn">🎲 Ludo</a>
+    </div>
+
+    <div id="feedback" class="container page">
+        <h1 style="color:#1e3c72">Feedback</h1>
+        <div id="fb-form">
+            <input type="text" id="fb-name" placeholder="Name">
+            <textarea id="fb-msg" placeholder="Message" rows="3"></textarea>
+            <button class="submit-btn" onclick="sendFeedback()">Submit</button>
+        </div>
+        <div id="success" style="display:none; color:green; font-weight:bold;">✅ Done!</div>
+    </div>
+
+    <footer>Created by Ashaank Shrivastav</footer>
+
+    <script>
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            hideSubPage('quiz-area', 'edu-list');
+        }
+
+        function showSubPage(showId, hideId) {
+            document.getElementById(hideId).style.display = 'none';
+            document.getElementById(showId).style.display = 'block';
+        }
+
+        function hideSubPage(hideId, showId) {
+            document.getElementById(hideId).style.display = 'none';
+            document.getElementById(showId).style.display = 'block';
+        }
+
+        const quizPool = {
+            maths: [
+                { q: "What is 15 x 6?", a: ["80", "90", "100", "70"], c: 1 },
+                { q: "Square root of 144?", a: ["10", "14", "12", "16"], c: 2 },
+                { q: "Angle of a straight line?", a: ["90°", "180°", "360°", "270°"], c: 1 }
+            ],
+            current: [
+                { q: "Who is the President of India?", a: ["Droupadi Murmu", "Narendra Modi", "Ratan Tata"], c: 0 },
+                { q: "Steel City of India?", a: ["Ranchi", "Jamshedpur", "Kolkata"], c: 1 }
+            ]
+        };
+
+        let currentQIndex = 0; let score = 0; let activeQuiz = []; let lastQuizType = '';
+
+        function startQuiz(type) {
+            lastQuizType = type;
+            activeQuiz = [...quizPool[type]].sort(() => Math.random() - 0.5);
+            currentQIndex = 0; score = 0;
+            document.getElementById('quiz-title').innerText = type.toUpperCase() + " Quiz";
+            showSubPage('quiz-area', 'edu-list');
+            document.getElementById('quiz-result').style.display = 'none';
+            document.getElementById('question-container').style.display = 'block';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const data = activeQuiz[currentQIndex];
+            document.getElementById('q-progress').innerText = `Question ${currentQIndex + 1} of ${activeQuiz.length}`;
+            document.getElementById('question-text').innerText = data.q;
+            const optDiv = document.getElementById('options-container');
+            optDiv.innerHTML = "";
+            data.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-option"; btn.innerText = opt;
+                btn.onclick = () => {
+                    if(i === data.c) score++;
+                    currentQIndex++;
+                    if(currentQIndex < activeQuiz.length) loadQuestion();
+                    else {
+                        document.getElementById('question-container').style.display = 'none';
+                        document.getElementById('quiz-result').style.display = 'block';
+                        document.getElementById('score-text').innerText = `Score: ${score} / ${activeQuiz.length}`;
+                    }
+                };
+                optDiv.appendChild(btn);
+            });
+        }
+
+        const imageInput = document.getElementById('image_input');
+        const profilePic = document.getElementById('profile-pic');
+        const saved = localStorage.getItem('site_photo');
+        if(saved) { profilePic.src = saved; }
+        imageInput.onchange = function() {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                profilePic.src = e.target.result;
+                localStorage.setItem('site_photo', e.target.result);
+            };
+            reader.readAsDataURL(this.files[0]);
+        };
+
+        function sendFeedback() {
+            document.getElementById('fb-form').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+        }
+
+        let turn = "X"; let board = ["","","","","","","","",""]; let activeTTT = true;
+        function makeMove(cell, idx) {
+            if (board[idx] === "" && activeTTT) {
+                board[idx] = turn; cell.innerText = turn;
+                checkWinnerTTT(); turn = (turn === "X") ? "O" : "X";
+            }
+        }
+        function checkWinnerTTT() {
+            const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+            for (let w of wins) {
+                if (board[w[0]] && board[w[0]] === board[w[1]] && board[w[0]] === board[w[2]]) {
+                    alert(board[w[0]] + " Wins!"); activeTTT = false;
+                }
+            }
+        }
+        function resetGame() {
+            turn = "X"; board = ["","","","","","","","",""]; activeTTT = true;
+            document.querySelectorAll('.cell').forEach(c => c.innerText = "");
+        }
+    </script>
+</body>
+</html>
